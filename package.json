@@ -1,0 +1,57 @@
+{
+  "name": "openbot",
+  "version": "3.0.0",
+  "description": "OpenBot v3.0 - Advanced WhatsApp Bot with Economy, Games, Mining, Trading & More",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "echo \"Tests not configured yet\" && exit 1",
+    "lint": "echo \"Linting not configured yet\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OpenGitCode/OpenBot"
+  },
+  "keywords": [
+    "whatsapp",
+    "bot",
+    "openbot",
+    "economy",
+    "games",
+    "mining",
+    "trading",
+    "discord",
+    "automation",
+    "3.0"
+  ],
+  "author": {
+    "name": "OpenGit",
+    "url": "https://github.com/OpenGitCode"
+  },
+  "contributors": [
+    "Original: OpenGit"
+  ],
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/OpenGitCode/OpenBot",
+  "bugs": {
+    "url": "https://github.com/OpenGitCode/OpenBot/issues"
+  },
+  "dependencies": {
+    "axios": "^1.7.0",
+    "better-sqlite3": "^12.9.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "lodash": "^4.17.21",
+    "moment": "^2.29.4",
+    "qrcode-terminal": "^0.12.0",
+    "sharp": "^0.33.0",
+    "uuid": "^9.0.1",
+    "whatsapp-web.js": "^1.26.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+}

@@ -1,0 +1,31 @@
+GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007
+
+Copyright (c) 2026 OpenGit
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+---
+
+ADDITIONAL TERMS:
+
+1. You must give prominent notice when you modify this program that you have modified it.
+2. Any modified versions must retain this license.
+3. You must provide source code when distributing binaries derived from this work.
+4. You cannot relicense the code under a more restrictive license.
+
+---
+
+For full details, see: https://www.gnu.org/licenses/gpl-3.0.html
+
