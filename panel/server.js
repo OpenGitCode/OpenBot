@@ -66,11 +66,15 @@ class WebPanel {
         }
         
         const leaderboard = await this.db.getLeaderboard(limit, type);
+        const safeLeaderboard = leaderboard.map(u => ({
+          ...u,
+          id: u.id ? u.id.substring(0, 4) + '***' + u.id.substring(u.id.indexOf('@')) : u.id
+        }));
         res.json({
           type,
           page,
           limit,
-          data: leaderboard,
+          data: safeLeaderboard,
           timestamp: new Date()
         });
       } catch (error) {
@@ -119,7 +123,10 @@ class WebPanel {
         
         const participants = chat.participants.map(p => p.id._serialized);
         const leaderboard = await this.db.getLeaderboard(2000, req.query.type || 'balance');
-        const groupLeaderboard = leaderboard.filter(u => participants.includes(u.id));
+        const groupLeaderboard = leaderboard.filter(u => participants.includes(u.id)).map(u => ({
+          ...u,
+          id: u.id ? u.id.substring(0, 4) + '***' + u.id.substring(u.id.indexOf('@')) : u.id
+        }));
         
         res.json({ data: groupLeaderboard.slice(0, 50) });
       } catch (error) {
@@ -605,9 +612,22 @@ class WebPanel {
         data.forEach((user, index) => {
           const row = tbody.insertRow();
           const value = currentType === 'balance' ? '$' + user[currentType].toLocaleString('es-ES') : user[currentType];
+
+          const escapeHtml = (unsafe) => {
+            return (unsafe || '').toString()
+                 .replace(/&/g, "&amp;")
+                 .replace(/</g, "&lt;")
+                 .replace(/>/g, "&gt;")
+                 .replace(/"/g, "&quot;")
+                 .replace(/'/g, "&#039;");
+          };
+
+          const safeUsername = escapeHtml(user.username || user.id.split('@')[0]);
+          const safeId = escapeHtml(user.id.split('@')[0]);
+
           row.innerHTML = \`
             <td>#\${(page - 1) * itemsPerPage + index + 1}</td>
-            <td><strong>\${user.username || user.id.split('@')[0]}</strong> <br><small style="color:#64748b">\${user.id.split('@')[0]}</small></td>
+            <td><strong>\${safeUsername}</strong> <br><small style="color:#64748b">\${safeId}</small></td>
             <td><strong>\${value}</strong></td>
             <td>Lvl \${user.level}</td>
             <td>⭐ \${user.reputation}</td>

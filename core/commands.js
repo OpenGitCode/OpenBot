@@ -74,14 +74,17 @@ class CommandHandler {
 
       else if (command === 'transfer') {
         let targetId;
+        let amountStr;
         if (message.hasQuotedMsg) {
           const quoted = await message.getQuotedMessage();
           targetId = quoted.author || quoted.from;
+          amountStr = params[0];
         } else {
           targetId = params[0]?.replace(/[^0-9]/g, '') + (params[0]?.includes('@lid') ? '@lid' : '@c.us');
+          amountStr = params[1];
         }
-        const amount = parseInt(params[1]);
-        if (!targetId || !amount) return message.reply('❌ *Usage:* !transfer [@user] [amount] or reply to a message');
+        const amount = parseInt(amountStr);
+        if (!targetId || isNaN(amount) || amount <= 0) return message.reply('❌ *Usage:* !transfer [@user] [amount] or reply to a message');
         const result = await this.economy.transfer(senderId, targetId, amount);
         message.reply(result.message);
       }
@@ -245,7 +248,7 @@ License: GPL-3.0
       }
 
       else if (command === 'setmeta') {
-        const text = params.join(' ');
+        const text = params.join(' ').substring(0, 50);
         if (!text) return message.reply('❌ *Usage:* !setmeta [Text]');
         await this.db.setStickerMeta(senderId, text);
         message.reply(`✅ *Metadata updated successfully.*`);

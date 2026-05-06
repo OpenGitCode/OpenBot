@@ -259,6 +259,18 @@ class DatabaseManager {
     }
   }
 
+  async getLeaderboard(limit = 50, type = 'balance') {
+    try {
+      const allowedTypes = ['balance', 'experience', 'level', 'reputation'];
+      const orderBy = allowedTypes.includes(type) ? type : 'balance';
+      const stmt = this.db.prepare(`SELECT * FROM users ORDER BY ${orderBy} DESC LIMIT ?`);
+      return stmt.all(limit);
+    } catch (error) {
+      logger.error(`Error getting extended leaderboard: ${error.message}`);
+      return [];
+    }
+  }
+
   async getUserRank(userId) {
     try {
       const stmt = this.db.prepare('SELECT COUNT(*) as rank FROM users WHERE balance > (SELECT balance FROM users WHERE id = ?)');

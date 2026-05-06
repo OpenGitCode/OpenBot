@@ -94,6 +94,7 @@ class AdvancedSystems {
   // ========== TRADING ==========
   async buyStock(userId, stock, shares = 1) {
     try {
+      if (isNaN(shares) || shares <= 0) return { success: false, message: '❌ Invalid shares amount' };
       const stockData = this.stocks[stock];
       if (!stockData) return { success: false, message: '📊 Stock not found' };
 
@@ -123,6 +124,7 @@ class AdvancedSystems {
 
   async sellStock(userId, stock, shares = 1) {
     try {
+      if (isNaN(shares) || shares <= 0) return { success: false, message: '❌ Invalid shares amount' };
       const stockData = this.stocks[stock];
       if (!stockData) return { success: false, message: '📊 Stock not found' };
 

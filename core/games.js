@@ -23,6 +23,7 @@ class GamesEngine {
 
   async coinflip(userId, bet, choice = 'heads') {
     try {
+      if (isNaN(bet) || bet <= 0) return { success: false, message: '❌ Invalid bet amount' };
       const user = await this.db.getUser(userId);
       if (!user || user.balance < bet) return { success: false, message: '❌ Not enough balance' };
 
@@ -44,6 +45,7 @@ class GamesEngine {
 
   async dice(userId, bet, prediction = null) {
     try {
+      if (isNaN(bet) || bet <= 0) return { success: false, message: '❌ Invalid bet amount' };
       const user = await this.db.getUser(userId);
       if (!user || user.balance < bet) return { success: false, message: '❌ Not enough balance' };
 
@@ -69,6 +71,7 @@ class GamesEngine {
 
   async roulette(userId, bet, prediction) {
     try {
+      if (isNaN(bet) || bet <= 0) return { success: false, message: '❌ Invalid bet amount' };
       const user = await this.db.getUser(userId);
       if (!user || user.balance < bet) return { success: false, message: '❌ Not enough balance' };
 
@@ -91,6 +94,7 @@ class GamesEngine {
 
   async higherlow(userId, bet, guess) {
     try {
+      if (isNaN(bet) || bet <= 0) return { success: false, message: '❌ Invalid bet amount' };
       const user = await this.db.getUser(userId);
       if (!user || user.balance < bet) return { success: false, message: '❌ Not enough balance' };
 
@@ -114,6 +118,7 @@ class GamesEngine {
 
   async slots(userId, bet) {
     try {
+      if (isNaN(bet) || bet <= 0) return { success: false, message: '❌ Invalid bet amount' };
       const user = await this.db.getUser(userId);
       if (!user || user.balance < bet) return { success: false, message: '❌ Not enough balance' };
 
@@ -140,6 +145,7 @@ class GamesEngine {
 
   async blackjack(userId, bet) {
     try {
+      if (isNaN(bet) || bet <= 0) return { success: false, message: '❌ Invalid bet amount' };
       const user = await this.db.getUser(userId);
       if (!user || user.balance < bet) return { success: false, message: '❌ Not enough balance' };
 
@@ -189,6 +195,7 @@ class GamesEngine {
 
   async lottery(userId, bet, numbers = []) {
     try {
+      if (isNaN(bet) || bet <= 0) return { success: false, message: '❌ Invalid bet amount' };
       const user = await this.db.getUser(userId);
       if (!user || user.balance < bet) return { success: false, message: '❌ Not enough balance' };
 
