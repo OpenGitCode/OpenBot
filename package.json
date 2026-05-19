@@ -1,7 +1,7 @@
 {
   "name": "openbot",
-  "version": "3.0.0",
-  "description": "OpenBot v3.0 - Advanced WhatsApp Bot with Economy, Games, Mining, Trading & More",
+  "version": "3.1.0",
+  "description": "OpenBot v3.1 - Advanced WhatsApp Bot with Economy, Games, Mining, Trading & More",
   "main": "index.js",
   "type": "module",
   "scripts": {
@@ -24,7 +24,7 @@
     "trading",
     "discord",
     "automation",
-    "3.0"
+    "3.1"
   ],
   "author": {
     "name": "OpenGit",
@@ -43,6 +43,8 @@
     "better-sqlite3": "^12.9.0",
     "dotenv": "^16.3.1",
     "express": "^4.18.2",
+    "express-rate-limit": "^8.5.2",
+    "helmet": "^8.1.0",
     "lodash": "^4.17.21",
     "moment": "^2.29.4",
     "qrcode-terminal": "^0.12.0",

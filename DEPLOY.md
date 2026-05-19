@@ -1,122 +1,122 @@
 /*!
- * OpenBot v3.0
+ * OpenBot v3.1
  * https://github.com/OpenGitCode/OpenBot/
  * (c) 2026 OpenGit
  * Released under GPL-3.0 License
  */
 
-# 🚀 DEPLOYMENT - CORRER OPENBOT EN LA NUBE
+# 🚀 DEPLOYMENT - RUN OPENBOT IN THE CLOUD
 
-OpenBot 3.0 funciona en cualquier plataforma gratuita o de pago.
+OpenBot 3.1 works on any free or paid platform.
 
 ---
 
-## ☁️ OPCIÓN 1: REPLIT (MÁS FÁCIL - GRATIS)
+## ☁️ OPTION 1: REPLIT (EASIEST - FREE)
 
-### Paso 1: Ir a Replit
-- Abre https://replit.com
-- Click en "Sign up"
-- Crea cuenta con GitHub (recomendado)
+### Step 1: Go to Replit
+- Open https://replit.com
+- Click "Sign up"
+- Create an account with GitHub (recommended)
 
-### Paso 2: Importar desde GitHub
+### Step 2: Import from GitHub
 ```
 "Import from GitHub" 
 → https://github.com/OpenGitCode/OpenBot
 ```
 
-### Paso 3: Configurar
-Replit abrirá el proyecto automáticamente.
+### Step 3: Configure
+Replit will open the project automatically.
 
-En la pestaña "Secrets", agregar:
+In the "Secrets" tab, add:
 ```
 OWNER_ID = 5491234567890@c.us
 ```
 
-### Paso 4: Iniciar
-Click en "Run" y espera.
+### Step 4: Start
+Click "Run" and wait.
 
-**Ventajas:**
-- ✅ Totalmente gratis
-- ✅ Funciona 24/7 (con plan gratis hay límites)
-- ✅ No necesitas terminal
-- ✅ Interfaz visual
+**Pros:**
+- ✅ Completely free
+- ✅ Runs 24/7 (with free plan there are limits)
+- ✅ No terminal needed
+- ✅ Visual interface
 
-**Desventajas:**
-- ⚠️ Plan gratis tiene límites de uptime
-- ⚠️ La base de datos se resetea cada cierto tiempo
+**Cons:**
+- ⚠️ Free plan has uptime limits
+- ⚠️ Database resets every so often
 
 ---
 
-## 🟢 OPCIÓN 2: RAILWAY (RECOMENDADO - GRATIS)
+## 🟢 OPTION 2: RAILWAY (RECOMMENDED - FREE)
 
-### Paso 1: Ir a Railway
-- Abre https://railway.app
-- Click en "Start Project"
-- "Deploy from GitHub" (conecta tu cuenta)
+### Step 1: Go to Railway
+- Open https://railway.app
+- Click "Start Project"
+- "Deploy from GitHub" (connect your account)
 
-### Paso 2: Seleccionar repo
-- Selecciona: `OpenGitCode/OpenBot`
-- Confirma
+### Step 2: Select repo
+- Select: `OpenGitCode/OpenBot`
+- Confirm
 
-### Paso 3: Configurar variables
-En "Variables", agregar:
+### Step 3: Configure variables
+In "Variables", add:
 ```
 OWNER_ID=5491234567890@c.us
 NODE_ENV=production
 ```
 
-### Paso 4: Deploy automático
-Railway automáticamente:
-- ✅ Descarga el código
-- ✅ Ejecuta `npm install`
-- ✅ Inicia con `npm start`
+### Step 4: Automatic deploy
+Railway will automatically:
+- ✅ Download the code
+- ✅ Run `npm install`
+- ✅ Start with `npm start`
 
-**Ventajas:**
-- ✅ Gratis ($5 crédito mensual)
-- ✅ Uptime 24/7
-- ✅ Persistencia de datos
-- ✅ Muy rápido
+**Pros:**
+- ✅ Free ($5 monthly credit)
+- ✅ 24/7 Uptime
+- ✅ Data persistence
+- ✅ Very fast
 
-**Desventajas:**
-- ⚠️ Requiere verificación
+**Cons:**
+- ⚠️ Requires verification
 
 ---
 
-## 🟦 OPCIÓN 3: HEROKU (ANTES ERA GRATIS, AHORA PAGO)
+## 🟦 OPTION 3: HEROKU (WAS FREE, NOW PAID)
 
-### Paso 1: Instalar Heroku CLI
+### Step 1: Install Heroku CLI
 ```bash
 npm install -g heroku
 ```
 
-### Paso 2: Login
+### Step 2: Login
 ```bash
 heroku login
 ```
 
-### Paso 3: Crear app
+### Step 3: Create app
 ```bash
-heroku create tu-app-openbot
+heroku create your-openbot-app
 ```
 
-### Paso 4: Configurar variables
+### Step 4: Configure variables
 ```bash
 heroku config:set OWNER_ID=5491234567890@c.us
 heroku config:set NODE_ENV=production
 ```
 
-### Paso 5: Deploy
+### Step 5: Deploy
 ```bash
 git push heroku main
 ```
 
-**Nota:** Heroku ya no es gratis. Considera Railway en su lugar.
+**Note:** Heroku is no longer free. Consider Railway instead.
 
 ---
 
-## 🐳 OPCIÓN 4: DOCKER (AVANZADO)
+## 🐳 OPTION 4: DOCKER (ADVANCED)
 
-Si quieres usar Docker, crea `Dockerfile`:
+If you want to use Docker, create `Dockerfile`:
 
 ```dockerfile
 FROM node:18-alpine
@@ -134,7 +134,7 @@ EXPOSE 3000
 CMD ["npm", "start"]
 ```
 
-Luego:
+Then:
 ```bash
 docker build -t openbot .
 docker run -e OWNER_ID=5491234567890@c.us openbot
@@ -142,40 +142,40 @@ docker run -e OWNER_ID=5491234567890@c.us openbot
 
 ---
 
-## 📊 OPCIÓN 5: VPS (CONTROL TOTAL)
+## 📊 OPTION 5: VPS (TOTAL CONTROL)
 
-Si tienes un VPS (DigitalOcean, Linode, AWS):
+If you have a VPS (DigitalOcean, Linode, AWS):
 
-### Paso 1: SSH al servidor
+### Step 1: SSH to the server
 ```bash
-ssh root@tu-ip
+ssh root@your-ip
 ```
 
-### Paso 2: Instalar Node.js
+### Step 2: Install Node.js
 ```bash
 curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
 sudo apt-get install -y nodejs
 ```
 
-### Paso 3: Clonar OpenBot
+### Step 3: Clone OpenBot
 ```bash
 cd /var/www
 git clone https://github.com/OpenGitCode/OpenBot.git
 cd OpenBot
 ```
 
-### Paso 4: Instalar dependencias
+### Step 4: Install dependencies
 ```bash
 npm install --break-system-packages
 ```
 
-### Paso 5: Configurar
+### Step 5: Configure
 ```bash
 nano .env
-# Editar OWNER_ID
+# Edit OWNER_ID
 ```
 
-### Paso 6: Usar PM2 (mantener activo)
+### Step 6: Use PM2 (keep active)
 ```bash
 npm install -g pm2
 pm2 start index.js --name openbot
@@ -183,11 +183,11 @@ pm2 startup
 pm2 save
 ```
 
-### Paso 7: Nginx (reverso proxy - opcional)
+### Step 7: Nginx (reverse proxy - optional)
 ```nginx
 server {
     listen 80;
-    server_name tu-dominio.com;
+    server_name your-domain.com;
 
     location / {
         proxy_pass http://localhost:3000;
@@ -197,9 +197,9 @@ server {
 
 ---
 
-## 🔄 ACTUALIZAR CÓDIGO EN PRODUCCIÓN
+## 🔄 UPDATE CODE IN PRODUCTION
 
-Si ya está deployado y quieres actualizar:
+If it is already deployed and you want to update:
 
 ### Railway/Heroku:
 ```bash
@@ -216,64 +216,64 @@ pm2 restart openbot
 ```
 
 ### Replit:
-- Click en "Pull from GitHub"
-- Automáticamente se actualiza
+- Click "Pull from GitHub"
+- It will automatically update
 
 ---
 
-## 💾 BACKUP DE BASE DE DATOS
+## 💾 DATABASE BACKUP
 
-La BD está en `./data/openbot.db`
+The DB is in `./data/openbot.db`
 
-### Descargar BD (Railway):
+### Download DB (Railway):
 ```bash
 railway run cat data/openbot.db > backup.db
 ```
 
-### Restaurar:
+### Restore:
 ```bash
 railway run cp backup.db data/openbot.db
 ```
 
 ---
 
-## 📈 MONITOREO
+## 📈 MONITORING
 
-### Ver logs (Railway):
+### View logs (Railway):
 Dashboard → "Logs"
 
-### Ver logs (VPS):
+### View logs (VPS):
 ```bash
 pm2 logs openbot
 ```
 
-### Ver logs (Replit):
-Consola en la parte derecha
+### View logs (Replit):
+Console on the right side
 
 ---
 
-## 🆚 COMPARATIVA
+## 🆚 COMPARISON
 
-| Platform | Precio | Uptime | Facilidad | Persistencia |
+| Platform | Price | Uptime | Ease of Use | Persistence |
 |----------|--------|--------|-----------|--------------|
-| **Replit** | Gratis | ⚠️ Limitado | ⭐⭐⭐⭐⭐ | ❌ |
-| **Railway** | $5/mes | ✅ 24/7 | ⭐⭐⭐⭐⭐ | ✅ |
-| **Heroku** | $7/mes | ✅ 24/7 | ⭐⭐⭐⭐ | ✅ |
+| **Replit** | Free | ⚠️ Limited | ⭐⭐⭐⭐⭐ | ❌ |
+| **Railway** | $5/month | ✅ 24/7 | ⭐⭐⭐⭐⭐ | ✅ |
+| **Heroku** | $7/month | ✅ 24/7 | ⭐⭐⭐⭐ | ✅ |
 | **Docker** | Variable | ✅ 24/7 | ⭐⭐ | ✅ |
-| **VPS** | $5-20/mes | ✅ 24/7 | ⭐⭐ | ✅ |
+| **VPS** | $5-20/month | ✅ 24/7 | ⭐⭐ | ✅ |
 
-**Mi recomendación:** Railway (mejor relación precio-facilidad)
-
----
-
-## 🎯 RESUMEN
-
-1. **Para probar:** Replit o local
-2. **Para producción:** Railway (mejor precio)
-3. **Para control total:** VPS
-
-**Todos los métodos funcionan PERFECTAMENTE con OpenBot 3.0** ✅
+**My recommendation:** Railway (best price-ease ratio)
 
 ---
 
-Hecho con ❤️ por **OpenGit**
+## 🎯 SUMMARY
+
+1. **To test:** Replit or local
+2. **For production:** Railway (best price)
+3. **For total control:** VPS
+
+**All methods work PERFECTLY with OpenBot 3.1** ✅
+
+---
+
+Made with ❤️ by **OpenGit**

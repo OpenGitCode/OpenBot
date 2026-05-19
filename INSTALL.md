@@ -1,219 +1,219 @@
-# 📦 Guía Completa de Instalación - OpenBot v3.0
+# 📦 Complete Installation Guide - OpenBot v3.1
 
-Instrucciones paso a paso para instalar y ejecutar OpenBot.
+Step-by-step instructions to install and run OpenBot.
 
 ---
 
-## 📋 Requisitos Previos
+## 📋 Prerequisites
 
-### Sistema Operativo
+### Operating System
 - Windows 10/11
 - macOS 10.15+
 - Linux (Ubuntu, Debian, CentOS, etc.)
 
-### Software Requerido
-- **Node.js**: versión 18.0.0 o superior
-  - [Descargar Node.js](https://nodejs.org/)
-- **npm**: generalmente incluido con Node.js
-- **Git**: para clonar el proyecto (opcional)
+### Required Software
+- **Node.js**: version 18.0.0 or higher
+  - [Download Node.js](https://nodejs.org/)
+- **npm**: usually included with Node.js
+- **Git**: to clone the project (optional)
 
-### Verificar Instalación
+### Verify Installation
 
 ```bash
-# Verificar Node.js
+# Verify Node.js
 node --version
-# Debe mostrar: v18.x.x o superior
+# Should output: v18.x.x or higher
 
-# Verificar npm
+# Verify npm
 npm --version
-# Debe mostrar: 8.x.x o superior
+# Should output: 8.x.x or higher
 ```
 
 ---
 
-## 🚀 Instalación Paso a Paso
+## 🚀 Step-by-Step Installation
 
-### **PASO 1: Obtener el Código**
+### **STEP 1: Get the Code**
 
-#### Opción A: Usando Git (Recomendado)
+#### Option A: Using Git (Recommended)
 
 ```bash
 git clone https://github.com/OpenGitCode/OpenBot.git
 cd OpenBot
 ```
 
-#### Opción B: Descargar ZIP
+#### Option B: Download ZIP
 
-1. Ve a: https://github.com/OpenGitCode/OpenBot
-2. Click en **Code** → **Download ZIP**
-3. Descomprime la carpeta
-4. Abre terminal en la carpeta descomprimida
+1. Go to: https://github.com/OpenGitCode/OpenBot
+2. Click **Code** → **Download ZIP**
+3. Unzip the folder
+4. Open terminal in the unzipped folder
 
-### **PASO 2: Instalar Dependencias**
+### **STEP 2: Install Dependencies**
 
 ```bash
 # Windows, macOS, Linux
 npm install
 ```
 
-Esto descargará e instalará todas las librerías necesarias.
+This will download and install all necessary libraries.
 
-**Tiempo estimado**: 3-5 minutos
+**Estimated time**: 3-5 minutes
 
-### **PASO 3: Configurar Variables de Entorno**
+### **STEP 3: Configure Environment Variables**
 
 ```bash
-# Copiar archivo de ejemplo
+# Copy example file
 cp .env.example .env
 
-# Editar con tu editor favorito
+# Edit with your favorite editor
 # Windows: notepad .env
 # macOS: nano .env
 # Linux: nano .env
 ```
 
-**En el archivo `.env`, actualiza esto:**
+**In the `.env` file, update this:**
 
 ```env
-# Tu número de WhatsApp completo
-# Formato: CÓDIGO_PAÍS + NÚMERO (sin + o -)
-# Ejemplo para Argentina: 5491234567890@c.us
-# Ejemplo para España: 34912345678@c.us
-# Ejemplo para México: 5255123456789@c.us
+# Your full WhatsApp number
+# Format: COUNTRY_CODE + NUMBER (without + or -)
+# Example for Argentina: 5491234567890@c.us
+# Example for Spain: 34912345678@c.us
+# Example for Mexico: 5255123456789@c.us
 
 OWNER_ID=5491234567890@c.us
 ```
 
-**¿Cómo obtener tu número?**
+**How to get your number?**
 
-1. Abre WhatsApp
-2. Ve a tu perfil
-3. Mira tu número (ejemplo: +54 9 1234-567890)
-4. Quita el `+`, espacios y guiones: `5491234567890`
-5. Agrega tu código de país si no lo tiene
+1. Open WhatsApp
+2. Go to your profile
+3. Look at your number (example: +54 9 1234-567890)
+4. Remove the `+`, spaces and dashes: `5491234567890`
+5. Add your country code if it doesn't have it
 
-### **PASO 4: Ejecutar el Bot**
+### **STEP 4: Run the Bot**
 
-#### Opción A: Modo Desarrollo (Con recarga automática)
+#### Option A: Development Mode (With auto-reload)
 
 ```bash
 npm run dev
 ```
 
-#### Opción B: Modo Producción
+#### Option B: Production Mode
 
 ```bash
 npm start
 ```
 
-### **PASO 5: Autenticar con WhatsApp**
+### **STEP 5: Authenticate with WhatsApp**
 
-Cuando ejecutes el bot, verás esto:
-
-```
-🚀 Iniciando OpenBot v3.0...
-✅ Base de datos inicializada
-✅ Panel web iniciado
-📱 Escanea este código QR con WhatsApp:
-
-████████████████████
-████████████████████
-████████████████████
-████████████████████
-```
-
-**Pasos de autenticación:**
-
-1. **Abre WhatsApp en tu celular**
-2. **Ve a Configuración**
-3. **Dispositivos vinculados** (o "Dispositivos conectados")
-4. **Vincular dispositivo**
-5. **Usa tu cámara para escanear el código QR** que muestra la terminal
-6. **Espera a que se conecte** (15-30 segundos)
-
-Cuando veas esto, ¡estás listo!
+When you run the bot, you will see this:
 
 ```
-✅ OpenBot v3.0 está listo!
-🎯 Cuenta: +54 9 1234-567890
-🔗 Panel web: http://localhost:3000
+🚀 Starting OpenBot v3.1...
+✅ Database initialized
+✅ Web panel started
+📱 Scan this QR code with WhatsApp:
+
+████████████████████
+████████████████████
+████████████████████
+████████████████████
+```
+
+**Authentication steps:**
+
+1. **Open WhatsApp on your phone**
+2. **Go to Settings**
+3. **Linked Devices** (or "Connected Devices")
+4. **Link a Device**
+5. **Use your camera to scan the QR code** shown in the terminal
+6. **Wait for it to connect** (15-30 seconds)
+
+When you see this, you are ready!
+
+```
+✅ OpenBot v3.1 is ready!
+🎯 Account: +54 9 1234-567890
+🔗 Web panel: http://localhost:3000
 ```
 
 ---
 
-## 🌐 Acceder al Panel Web
+## 🌐 Access Web Panel
 
-Una vez corriendo, puedes acceder al panel web:
+Once running, you can access the web panel:
 
 ```
-Abre tu navegador: http://localhost:3000
+Open your browser: http://localhost:3000
 ```
 
-Verás:
-- 📊 Estadísticas en tiempo real
+You will see:
+- 📊 Real-time statistics
 - 🏆 Leaderboard
-- 💰 Balance total de usuarios
-- 📈 Gráficas
+- 💰 Total user balance
+- 📈 Charts
 
 ---
 
-## ⚙️ Configuración Avanzada
+## ⚙️ Advanced Configuration
 
-### Variables de Entorno Disponibles
+### Available Environment Variables
 
 ```env
 # WHATSAPP
-BOT_NAME=OpenBot                # Nombre del bot
-BOT_VERSION=3.0.0               # Versión
-BOT_PREFIX=!                    # Prefijo de comandos
-OWNER_ID=...                    # Tu número
+BOT_NAME=OpenBot                # Bot name
+BOT_VERSION=3.1.0               # Version
+BOT_PREFIX=!                    # Command prefix
+OWNER_ID=...                    # Your number
 
-# SERVIDOR WEB
-PORT=3000                       # Puerto (cambiar si está ocupado)
-NODE_ENV=production             # production o development
+# WEB SERVER
+PORT=3000                       # Port (change if busy)
+NODE_ENV=production             # production or development
 
-# BASE DE DATOS
-DB_PATH=./data                  # Ubicación de BD
+# DATABASE
+DB_PATH=./data                  # DB Location
 
 # DEBUG
-DEBUG=false                     # true para más logs
+DEBUG=false                     # true for more logs
 
-# ECONOMÍA
-DAILY_REWARD=1000               # Recompensa diaria
-WORK_COOLDOWN=300               # 5 minutos
-CRIME_COOLDOWN=600              # 10 minutos
-MINING_COOLDOWN=900             # 15 minutos
-TRANSFER_TAX=0.05               # 5% de impuesto
+# ECONOMY
+DAILY_REWARD=1000               # Daily reward
+WORK_COOLDOWN=300               # 5 minutes
+CRIME_COOLDOWN=600              # 10 minutes
+MINING_COOLDOWN=900             # 15 minutes
+TRANSFER_TAX=0.05               # 5% tax
 
-# LÍMITES
-MAX_BET=100000                  # Apuesta máxima
-MAX_LEADERBOARD=1000            # Usuarios en ranking
+# LIMITS
+MAX_BET=100000                  # Max bet
+MAX_LEADERBOARD=1000            # Users in ranking
 ```
 
 ---
 
 ## 🔧 Troubleshooting
 
-### ❌ Error: "No se puede conectar a WhatsApp"
+### ❌ Error: "Cannot connect to WhatsApp"
 
-**Solución:**
+**Solution:**
 ```bash
-# 1. Cierra todos los navegadores con WhatsApp Web
-# 2. Detén el bot (Ctrl+C)
-# 3. Elimina la carpeta de sesión
+# 1. Close all browsers with WhatsApp Web
+# 2. Stop the bot (Ctrl+C)
+# 3. Delete the session folder
 rm -rf .wwebjs_auth
-# 4. Reinicia
+# 4. Restart
 npm start
 ```
 
 ### ❌ Error: "Port 3000 is already in use"
 
-**Solución:**
+**Solution:**
 ```bash
-# Cambiar puerto en .env
+# Change port in .env
 PORT=3001
 
-# O matar proceso usando el puerto
+# Or kill process using the port
 # Linux/macOS:
 lsof -ti:3000 | xargs kill -9
 
@@ -224,162 +224,162 @@ taskkill /PID XXXX /F
 
 ### ❌ Error: "Node Modules not found"
 
-**Solución:**
+**Solution:**
 ```bash
-# Reinstalar dependencias
+# Reinstall dependencies
 rm -rf node_modules
 npm cache clean --force
 npm install
 ```
 
-### ❌ "QR no aparece"
+### ❌ "QR does not appear"
 
-**Solución:**
+**Solution:**
 ```bash
-# Instalar Chromium/Chrome
-# Windows: Se instala automáticamente
+# Install Chromium/Chrome
+# Windows: Installed automatically
 # macOS: brew install chromium
 # Linux: sudo apt-get install chromium-browser
 
-# Luego ejecutar:
+# Then run:
 npm start
 ```
 
-### ❌ "Error: OWNER_ID no válido"
+### ❌ "Error: Invalid OWNER_ID"
 
-**Solución:**
-- Verifica que tu número esté en formato correcto
-- Debe incluir código de país
-- No debe tener `+`, espacios ni guiones
-- Ejemplo correcto: `5491234567890@c.us`
-
----
-
-## 📱 Probar el Bot
-
-### Enviar primer mensaje
-
-1. **Abre una conversación personal en WhatsApp**
-2. **Escribe**: `!help`
-3. **Envía el mensaje**
-4. **Deberías recibir la lista de comandos**
-
-### Primeros comandos
-
-```
-!help           # Ver todos los comandos
-!ping           # Verificar que funciona
-!profile        # Ver tu perfil
-!daily          # Recompensa diaria
-!balance        # Tu balance
-!leaderboard    # Top 10 usuarios
-```
+**Solution:**
+- Verify your number is in the correct format
+- Must include country code
+- Must not have `+`, spaces or dashes
+- Correct example: `5491234567890@c.us`
 
 ---
 
-## 🐛 Logs y Debugging
+## 📱 Test the Bot
 
-### Ver logs en tiempo real
+### Send first message
 
-Cuando ejecutas el bot, verás logs como:
+1. **Open a personal chat in WhatsApp**
+2. **Type**: `!help`
+3. **Send the message**
+4. **You should receive the list of commands**
+
+### First commands
 
 ```
-✅ OpenBot v3.0 está listo!
-🎯 Cuenta: Tu Nombre
-📌 Versión: 3.0.0
-🎮 7 Juegos disponibles
-👤 Creador: OpenGit
+!help           # View all commands
+!ping           # Verify it works
+!profile        # View your profile
+!daily          # Daily reward
+!balance        # Your balance
+!leaderboard    # Top 10 users
 ```
 
-### Habilitar modo debug
+---
 
-En `.env`:
+## 🐛 Logs and Debugging
+
+### View real-time logs
+
+When you run the bot, you will see logs like:
+
+```
+✅ OpenBot v3.1 is ready!
+🎯 Account: Your Name
+📌 Version: 3.1.0
+🎮 7 Games available
+👤 Creator: OpenGit
+```
+
+### Enable debug mode
+
+In `.env`:
 ```env
 DEBUG=true
 ```
 
-Esto mostrará logs más detallados.
+This will show more detailed logs.
 
 ---
 
-## 📝 Archivos Generados Automáticamente
+## 📝 Automatically Generated Files
 
-El bot crea estos archivos automaticamente:
+The bot creates these files automatically:
 
 ```
 OpenBot/
 ├── data/
-│   └── openbot.db           # Base de datos SQLite
+│   └── openbot.db           # SQLite Database
 ├── logs/
-│   └── openbot.log          # Archivo de logs
+│   └── openbot.log          # Log file
 └── .wwebjs_auth/
-    └── ...                  # Archivos de sesión WhatsApp
+    └── ...                  # WhatsApp session files
 ```
 
 ---
 
-## 🔒 Seguridad
+## 🔒 Security
 
-### ⚠️ Importantes
+### ⚠️ Important
 
-1. **No compartas tu archivo `.env`** (contiene datos sensibles)
-2. **No publicar `.wwebjs_auth`** en GitHub (sesión personal)
-3. **Mantener contraseñas seguras** si integras con BD externa
-4. **Usar números personales**, no comerciales
+1. **Do not share your `.env` file** (contains sensitive data)
+2. **Do not publish `.wwebjs_auth`** on GitHub (personal session)
+3. **Keep passwords secure** if integrating with external DB
+4. **Use personal numbers**, not commercial ones
 
 ### .gitignore
 
-El proyecto incluye `.gitignore` que protege:
-- `.env` (variables sensibles)
-- `.wwebjs_auth/` (sesión)
-- `data/` (base de datos local)
-- `logs/` (historial)
+The project includes `.gitignore` that protects:
+- `.env` (sensitive variables)
+- `.wwebjs_auth/` (session)
+- `data/` (local database)
+- `logs/` (history)
 
 ---
 
-## 🚀 Ejecutar en Servidor
+## 🚀 Run on Server
 
-### Usando PM2 (Recomendado para producción)
+### Using PM2 (Recommended for production)
 
 ```bash
-# Instalar PM2 globalmente
+# Install PM2 globally
 npm install -g pm2
 
-# Ejecutar bot con PM2
+# Run bot with PM2
 pm2 start index.js --name "OpenBot"
 
-# Ver estado
+# View status
 pm2 status
 
-# Ver logs
+# View logs
 pm2 logs OpenBot
 
-# Reiniciar
+# Restart
 pm2 restart OpenBot
 
-# Detener
+# Stop
 pm2 stop OpenBot
 ```
 
-### Usando Screen (Alternativa simple)
+### Using Screen (Simple alternative)
 
 ```bash
-# Crear sesión
+# Create session
 screen -S openbot
 
-# Ejecutar
+# Run
 npm start
 
-# Desconectar: Ctrl+A luego D
-# Reconectar: screen -r openbot
-# Terminar: screen -S openbot -X quit
+# Disconnect: Ctrl+A then D
+# Reconnect: screen -r openbot
+# Terminate: screen -S openbot -X quit
 ```
 
 ---
 
-## 🐳 Docker (Avanzado)
+## 🐳 Docker (Advanced)
 
-Crear archivo `Dockerfile`:
+Create `Dockerfile`:
 
 ```dockerfile
 FROM node:18
@@ -394,7 +394,7 @@ COPY . .
 CMD ["npm", "start"]
 ```
 
-Construir y ejecutar:
+Build and run:
 
 ```bash
 docker build -t openbot .
@@ -403,35 +403,34 @@ docker run -d --name openbot openbot
 
 ---
 
-## 📞 Obtener Ayuda
+## 📞 Get Help
 
-Si algo falla:
+If something fails:
 
-1. **Lee los logs** (mira los mensajes de error)
-2. **Verifica OWNER_ID** (problema más común)
-3. **Comprueba Node.js** (`node --version`)
-4. **Reinstala dependencias** (`npm install`)
-5. **Abre issue** en GitHub
-
----
-
-## ✅ Lista de Verificación Final
-
-- [ ] Node.js >=18.0.0 instalado
-- [ ] npm instalado correctamente
-- [ ] Código descargado/clonado
-- [ ] `npm install` completado
-- [ ] `.env` configurado con tu OWNER_ID
-- [ ] Puerto 3000 disponible
-- [ ] Bot se ejecuta sin errores
-- [ ] QR aparece en terminal
-- [ ] QR escaneado correctamente
-- [ ] Mensaje `!help` funciona
-- [ ] Panel web accesible en localhost:3000
+1. **Read the logs** (look at the error messages)
+2. **Verify OWNER_ID** (most common problem)
+3. **Check Node.js** (`node --version`)
+4. **Reinstall dependencies** (`npm install`)
+5. **Open issue** on GitHub
 
 ---
 
-**¡Listo! 🎉 OpenBot debería estar funcionando.**
+## ✅ Final Checklist
 
-Para más ayuda, ver `README.md` o `TROUBLESHOOTING.md`
+- [ ] Node.js >=18.0.0 installed
+- [ ] npm installed correctly
+- [ ] Code downloaded/cloned
+- [ ] `npm install` completed
+- [ ] `.env` configured with your OWNER_ID
+- [ ] Port 3000 available
+- [ ] Bot runs without errors
+- [ ] QR appears in terminal
+- [ ] QR scanned correctly
+- [ ] `!help` message works
+- [ ] Web panel accessible at localhost:3000
 
+---
+
+**Done! 🎉 OpenBot should be running.**
+
+For more help, see `README.md` or `TROUBLESHOOTING.md`

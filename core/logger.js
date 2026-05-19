@@ -1,14 +1,13 @@
 /*!
- * OpenBot v3.0
+ * OpenBot v3.1
  * https://github.com/OpenGitCode/OpenBot/
  * (c) 2026 OpenGit
  * Released under GPL-3.0 License
  */
 
 import moment from 'moment';
-import 'moment/locale/es.js';
 
-moment.locale('es');
+moment.locale('en');
 
 class Logger {
   constructor() {
@@ -57,7 +56,7 @@ class Logger {
   }
 
   command(user, cmd) {
-    this.log(`📝 Comando: ${cmd} | Usuario: ${user}`, 'yellow');
+    this.log(`📝 Command: ${cmd} | User: ${user}`, 'yellow');
   }
 }
 

@@ -1,11 +1,13 @@
 /*!
- * OpenBot v3.0 - Web Panel
+ * OpenBot v3.1 - Web Panel
  * GitHub: OpenGitCode/OpenBot
  * (c) 2026 OpenGit
  * GPL-3.0 License
  */
 
 import express from 'express';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
 import { logger } from '../core/logger.js';
 
 class WebPanel {
@@ -18,14 +20,29 @@ class WebPanel {
 
   setupRoutes() {
     // Middleware
+    // Security patch: helmet to set various HTTP headers for security
+    this.app.use(helmet({
+      contentSecurityPolicy: false, // Disabling CSP to allow inline scripts in the dashboard
+    }));
+
+    // Security patch: rate limiting to prevent DDoS and brute-force attacks
+    const limiter = rateLimit({
+      windowMs: 15 * 60 * 1000, // 15 minutes
+      max: 100, // Limit each IP to 100 requests per `window` (here, per 15 minutes)
+      message: 'Too many requests from this IP, please try again after 15 minutes'
+    });
+
+    // Apply the rate limiting middleware to all requests
+    this.app.use(limiter);
+
     this.app.use(express.json());
     this.app.use(express.static('public'));
 
-    // Rutas API
+    // API Routes
     this.app.get('/api/status', (req, res) => {
       res.json({
         status: 'online',
-        version: '3.0.0',
+        version: '3.1.0',
         botName: 'OpenBot',
         creator: 'OpenGit',
         uptime: process.uptime(),
@@ -119,7 +136,7 @@ class WebPanel {
       try {
         if (!this.client) return res.json([]);
         const chat = await this.client.getChatById(req.params.id);
-        if (!chat || !chat.isGroup) return res.status(404).json({ error: 'Grupo no encontrado' });
+        if (!chat || !chat.isGroup) return res.status(404).json({ error: 'Group not found' });
         
         const participants = chat.participants.map(p => p.id._serialized);
         const leaderboard = await this.db.getLeaderboard(2000, req.query.type || 'balance');
@@ -134,7 +151,7 @@ class WebPanel {
       }
     });
 
-    // Página principal
+    // Main page
     this.app.get('/', (req, res) => {
       res.send(this.getDashboardHTML());
     });
@@ -142,18 +159,18 @@ class WebPanel {
     // Error handling
     this.app.use((err, req, res, next) => {
       logger.error(`Express error: ${err.message}`);
-      res.status(500).json({ error: 'Error interno del servidor' });
+      res.status(500).json({ error: 'Internal server error' });
     });
   }
 
   getDashboardHTML() {
     return `
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OpenBot v3.0 - Dashboard</title>
+  <title>OpenBot v3.1 - Dashboard</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
     
@@ -476,33 +493,33 @@ class WebPanel {
 <body>
   <div class="container">
     <header>
-      <h1>⚡ OpenBot v3.0</h1>
-      <p>WhatsApp Bot avanzado con economía, juegos y más</p>
+      <h1>⚡ OpenBot v3.1</h1>
+      <p>Advanced WhatsApp Bot with economy, games and more</p>
       <div class="info-line">
-        <span><span class="online-badge"></span> Estado: En línea</span>
-        <span>👤 Creador: <strong>OpenGit</strong></span>
-        <span>📦 Versión: <strong>3.0.0</strong></span>
+        <span><span class="online-badge"></span> Status: Online</span>
+        <span>👤 Creator: <strong>OpenGit</strong></span>
+        <span>📦 Version: <strong>3.1.0</strong></span>
       </div>
     </header>
 
     <div class="grid">
       <div class="card">
-        <h3>👥 Total de Usuarios</h3>
+        <h3>👥 Total Users</h3>
         <div class="stat-value" id="totalUsers">-</div>
-        <div class="stat-label">Usuarios registrados</div>
+        <div class="stat-label">Registered users</div>
       </div>
       <div class="card">
-        <h3>💰 Balance Total</h3>
+        <h3>💰 Total Balance</h3>
         <div class="stat-value" id="totalBalance">-</div>
-        <div class="stat-label">En circulación</div>
+        <div class="stat-label">In circulation</div>
       </div>
       <div class="card">
-        <h3>📊 Balance Promedio</h3>
+        <h3>📊 Average Balance</h3>
         <div class="stat-value" id="avgBalance">-</div>
-        <div class="stat-label">Por usuario</div>
+        <div class="stat-label">Per user</div>
       </div>
       <div class="card">
-        <h3>🏆 Top Usuario</h3>
+        <h3>🏆 Top User</h3>
         <div class="stat-value" id="topUser">-</div>
         <div class="stat-label" id="topUserBalance">-</div>
       </div>
@@ -512,32 +529,32 @@ class WebPanel {
       <h2>🏆 Leaderboard</h2>
       
       <div class="search-box" style="display: flex; gap: 15px; margin-bottom: 20px;">
-        <input type="text" id="searchUser" placeholder="🔍 Buscar usuario por ID..." style="flex: 1;">
+        <input type="text" id="searchUser" placeholder="🔍 Search user by ID..." style="flex: 1;">
         <select id="groupSelect" style="padding: 12px 16px; background: var(--bg); border: 2px solid var(--border); color: var(--text); border-radius: 8px; font-size: 1em; cursor: pointer; min-width: 200px;">
-          <option value="global">🌍 Global (Todos)</option>
+          <option value="global">🌍 Global (All)</option>
         </select>
       </div>
 
       <div class="filters">
         <button class="filter-btn active" data-type="balance">💰 Balance</button>
-        <button class="filter-btn" data-type="experience">⭐ Experiencia</button>
-        <button class="filter-btn" data-type="level">📈 Nivel</button>
-        <button class="filter-btn" data-type="reputation">👍 Reputación</button>
+        <button class="filter-btn" data-type="experience">⭐ Experience</button>
+        <button class="filter-btn" data-type="level">📈 Level</button>
+        <button class="filter-btn" data-type="reputation">👍 Reputation</button>
       </div>
 
       <table id="leaderboardTable">
         <thead>
           <tr>
-            <th style="width: 10%">Rango</th>
-            <th style="width: 35%">Usuario</th>
-            <th style="width: 15%">Valor</th>
-            <th style="width: 15%">Nivel</th>
-            <th style="width: 25%">Reputación</th>
+            <th style="width: 10%">Rank</th>
+            <th style="width: 35%">User</th>
+            <th style="width: 15%">Value</th>
+            <th style="width: 15%">Level</th>
+            <th style="width: 25%">Reputation</th>
           </tr>
         </thead>
         <tbody id="leaderboardBody">
           <tr>
-            <td colspan="5" class="loading">⏳ Cargando datos...</td>
+            <td colspan="5" class="loading">⏳ Loading data...</td>
           </tr>
         </tbody>
       </table>
@@ -546,7 +563,7 @@ class WebPanel {
     </div>
 
     <footer>
-      <p>OpenBot v3.0 • GPL-3.0 License • <a href="https://github.com/OpenGitCode/OpenBot" target="_blank">github.com/OpenGitCode/OpenBot</a></p>
+      <p>OpenBot v3.1 • GPL-3.0 License • <a href="https://github.com/OpenGitCode/OpenBot" target="_blank">github.com/OpenGitCode/OpenBot</a></p>
     </footer>
   </div>
 
@@ -560,16 +577,16 @@ class WebPanel {
         const response = await fetch('/api/stats');
         const data = await response.json();
 
-        document.getElementById('totalUsers').textContent = data.totalUsers.toLocaleString('es-ES');
-        document.getElementById('totalBalance').textContent = '$' + data.totalBalance.toLocaleString('es-ES');
-        document.getElementById('avgBalance').textContent = '$' + data.avgBalance.toLocaleString('es-ES');
+        document.getElementById('totalUsers').textContent = data.totalUsers.toLocaleString('en-US');
+        document.getElementById('totalBalance').textContent = '$' + data.totalBalance.toLocaleString('en-US');
+        document.getElementById('avgBalance').textContent = '$' + data.avgBalance.toLocaleString('en-US');
         
         if (data.topUser) {
           document.getElementById('topUser').textContent = data.topUser.username || data.topUser.id.split('@')[0];
-          document.getElementById('topUserBalance').textContent = '$' + data.topUser.balance.toLocaleString('es-ES');
+          document.getElementById('topUserBalance').textContent = '$' + data.topUser.balance.toLocaleString('en-US');
         }
       } catch (error) {
-        console.error('Error cargando stats:', error);
+        console.error('Error loading stats:', error);
       }
     }
 
@@ -581,11 +598,11 @@ class WebPanel {
         groups.forEach(g => {
           const option = document.createElement('option');
           option.value = g.id;
-          option.textContent = g.name || 'Grupo sin nombre';
+          option.textContent = g.name || 'Unnamed group';
           select.appendChild(option);
         });
       } catch (error) {
-        console.error('Error cargando grupos:', error);
+        console.error('Error loading groups:', error);
       }
     }
 
@@ -605,13 +622,13 @@ class WebPanel {
         tbody.innerHTML = '';
 
         if (data.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="5" class="loading">No hay datos disponibles</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="5" class="loading">No data available</td></tr>';
           return;
         }
 
         data.forEach((user, index) => {
           const row = tbody.insertRow();
-          const value = currentType === 'balance' ? '$' + user[currentType].toLocaleString('es-ES') : user[currentType];
+          const value = currentType === 'balance' ? '$' + user[currentType].toLocaleString('en-US') : user[currentType];
 
           const escapeHtml = (unsafe) => {
             return (unsafe || '').toString()
@@ -634,9 +651,9 @@ class WebPanel {
           \`;
         });
       } catch (error) {
-        console.error('Error cargando leaderboard:', error);
+        console.error('Error loading leaderboard:', error);
         document.getElementById('leaderboardBody').innerHTML = 
-          '<tr><td colspan="5" class="error">Error cargando datos</td></tr>';
+          '<tr><td colspan="5" class="error">Error loading data</td></tr>';
       }
     }
 
@@ -671,7 +688,7 @@ class WebPanel {
 
   start(port) {
     this.app.listen(port, () => {
-      logger.success(`🌐 Panel web disponible en http://localhost:${port}`);
+      logger.success(`🌐 Web panel available at http://localhost:${port}`);
     });
   }
 }

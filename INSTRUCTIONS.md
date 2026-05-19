@@ -1,60 +1,60 @@
 /*!
- * OpenBot v3.0
+ * OpenBot v3.1
  * https://github.com/OpenGitCode/OpenBot/
  * (c) 2026 OpenGit
  * Released under GPL-3.0 License
  */
 
-# 🚀 OPENBOT 3.0 - INSTALACIÓN LOCAL & GITHUB
+# 🚀 OPENBOT 3.1 - LOCAL & GITHUB INSTALLATION
 
-## ¿Cómo funciona?
+## How does it work?
 
-**OpenBot 3.0 está 100% preparado para:**
-- ✅ Clonar desde GitHub y usar inmediatamente
-- ✅ Usar en tu máquina local sin complicaciones
-- ✅ Subir tus cambios y que funcione igual
+**OpenBot 3.1 is 100% ready to:**
+- ✅ Clone from GitHub and use immediately
+- ✅ Use on your local machine without complications
+- ✅ Push your changes and it will work the same
 
-**NO requiere:**
-- ❌ Cambios de rutas
-- ❌ Configuraciones especiales por plataforma
-- ❌ Variables de entorno complejas
+**DOES NOT require:**
+- ❌ Route changes
+- ❌ Special configurations per platform
+- ❌ Complex environment variables
 
 ---
 
-## 📥 OPCIÓN 1: USAR DESDE GITHUB
+## 📥 OPTION 1: USE FROM GITHUB
 
-### Paso 1: Clonar
+### Step 1: Clone
 ```bash
 git clone https://github.com/OpenGitCode/OpenBot.git
 cd OpenBot
 ```
 
-### Paso 2: Instalar dependencias
+### Step 2: Install dependencies
 ```bash
 npm install
 ```
 
-### Paso 3: Configurar
-Edita `.env` y reemplaza tu número:
+### Step 3: Configure
+Edit `.env` and replace your number:
 ```env
 OWNER_ID=5491234567890@c.us
 ```
 
-### Paso 4: Iniciar
+### Step 4: Start
 ```bash
 npm start
 ```
 
-Escanea el código QR y ¡listo! ✅
+Scan the QR code and you're done! ✅
 
 ---
 
-## 💻 OPCIÓN 2: USAR LOCAL (Sin GitHub)
+## 💻 OPTION 2: USE LOCALLY (Without GitHub)
 
-### Paso 1: Descargar archivos
-Descarga todos los archivos de OpenBot a una carpeta:
+### Step 1: Download files
+Download all OpenBot files to a folder:
 ```
-tu_carpeta/
+your_folder/
 ├── index.js
 ├── package.json
 ├── .env
@@ -70,83 +70,83 @@ tu_carpeta/
     └── server.js
 ```
 
-### Paso 2: Abrir terminal
-En la carpeta de OpenBot:
+### Step 2: Open terminal
+In the OpenBot folder:
 ```bash
 # Windows
-Shift + Click derecho → "Abrir PowerShell aquí"
+Shift + Right click → "Open PowerShell here"
 
 # Mac/Linux
-cd /ruta/de/tu_carpeta
+cd /path/to/your_folder
 ```
 
-### Paso 3: Instalar dependencias
+### Step 3: Install dependencies
 ```bash
 npm install
 ```
 
-### Paso 4: Configurar
-Abre `.env` con tu editor favorito (Notepad, VSCode, etc):
+### Step 4: Configure
+Open `.env` with your favorite editor (Notepad, VSCode, etc):
 ```env
 OWNER_ID=5491234567890@c.us
 ```
-Reemplaza con tu número de WhatsApp.
+Replace with your WhatsApp number.
 
-### Paso 5: Iniciar
+### Step 5: Start
 ```bash
 npm start
 ```
 
-Escanea el código QR y ¡funciona! ✅
+Scan the QR code and it works! ✅
 
 ---
 
-## 🔄 OPCIÓN 3: SUBIR TUS CAMBIOS A GITHUB
+## 🔄 OPTION 3: UPLOAD YOUR CHANGES TO GITHUB
 
-Si clonaste desde GitHub y quieres contribuir:
+If you cloned from GitHub and want to contribute:
 
-### Paso 1: Crea tu rama
+### Step 1: Create your branch
 ```bash
-git checkout -b feature/mi-mejora
+git checkout -b feature/my-improvement
 ```
 
-### Paso 2: Haz tus cambios
-Modifica los archivos que necesites.
+### Step 2: Make your changes
+Modify the files you need.
 
-### Paso 3: Commit
+### Step 3: Commit
 ```bash
 git add .
-git commit -m "Agrego nueva funcionalidad"
+git commit -m "Add new feature"
 ```
 
-### Paso 4: Push
+### Step 4: Push
 ```bash
-git push origin feature/mi-mejora
+git push origin feature/my-improvement
 ```
 
-### Paso 5: Pull Request
-Ve a GitHub y abre un PR. ¡Listo! 🎉
+### Step 5: Pull Request
+Go to GitHub and open a PR. Done! 🎉
 
 ---
 
 ## 🔧 TROUBLESHOOTING
 
-### "npm no se encuentra"
-Instala Node.js desde: https://nodejs.org/
+### "npm not found"
+Install Node.js from: https://nodejs.org/
 
-### "Código QR no funciona"
+### "QR code does not work"
 ```bash
 rm -rf .wwebjs_auth
 npm start
 ```
 
-### "Puerto 3000 en uso"
-Edita `.env`:
+### "Port 3000 in use"
+Edit `.env`:
 ```env
 PORT=3001
 ```
 
-### "Error de módulos"
+### "Modules error"
 ```bash
 rm -rf node_modules package-lock.json
 npm install
@@ -154,13 +154,13 @@ npm install
 
 ---
 
-## 📁 Estructura de Carpetas
+## 📁 Folder Structure
 
 ```
 OpenBot/
-├── .wwebjs_auth/          (Generado al iniciar)
-├── data/                  (Generado al iniciar)
-│   └── openbot.db       (Base de datos SQLite)
+├── .wwebjs_auth/          (Generated on start)
+├── data/                  (Generated on start)
+│   └── openbot.db       (SQLite Database)
 ├── core/
 │   ├── logger.js
 │   ├── db.js
@@ -172,71 +172,71 @@ OpenBot/
 │   └── server.js
 ├── index.js
 ├── package.json
-├── .env                   (⚠️ EDITA ESTO)
+├── .env                   (⚠️ EDIT THIS)
 ├── .gitignore
 └── README.md
 ```
 
 ---
 
-## ✅ ¿Cómo saber que funciona?
+## ✅ How to know it works?
 
-Cuando inices, deberías ver:
+When you start it, you should see:
 
 ```
-✅ Base de datos inicializada correctamente
-ℹ️ Iniciando OpenBot 3.0...
-ℹ️ Escanea este código QR con WhatsApp:
-[CÓDIGO QR AQUÍ]
-✅ OpenBot 3.0 está listo!
-✅ Cuenta: Tu Nombre
-✅ Panel web disponible en http://localhost:3000
+✅ Database initialized successfully
+ℹ️ Starting OpenBot 3.1...
+ℹ️ Scan this QR code with WhatsApp:
+[QR CODE HERE]
+✅ OpenBot 3.1 is ready!
+✅ Account: Your Name
+✅ Web panel available at http://localhost:3000
 ```
 
-Luego:
-1. Abre https://web.whatsapp.com en tu navegador
-2. Escanea el código QR
-3. En cualquier grupo o privado, escribe: `!help`
-4. El bot debe responder con la lista de comandos
+Then:
+1. Open https://web.whatsapp.com in your browser
+2. Scan the QR code
+3. In any group or private chat, type: `!help`
+4. The bot should respond with the list of commands
 
-¡Eso es todo! 🎉
-
----
-
-## 🌐 PANEL WEB
-
-Una vez corriendo, abre: **http://localhost:3000**
-
-Verás:
-- 📊 Estadísticas en tiempo real
-- 🏆 Top 10 usuarios
-- 💰 Balance total
-- 📈 Gráficos
+That's it! 🎉
 
 ---
 
-## 📞 SOPORTE
+## 🌐 WEB PANEL
 
-Si algo no funciona:
+Once running, open: **http://localhost:3000**
 
-1. Lee **INSTALACION.md**
-2. Lee **README.md**
-3. Abre un issue en GitHub: https://github.com/OpenGitCode/OpenBot/issues
+You will see:
+- 📊 Real-time statistics
+- 🏆 Top 10 users
+- 💰 Total balance
+- 📈 Charts
 
 ---
 
-## 🎯 RESUMEN
+## 📞 SUPPORT
 
-| Opción | Comando | Tiempo |
+If something does not work:
+
+1. Read **INSTALL.md**
+2. Read **README.md**
+3. Open an issue on GitHub: https://github.com/OpenGitCode/OpenBot/issues
+
+---
+
+## 🎯 SUMMARY
+
+| Option | Command | Time |
 |--------|---------|--------|
 | **GitHub** | `git clone && npm install && npm start` | 5 min |
-| **Local** | Descargar + npm install && npm start | 5 min |
-| **Modificar** | Editar archivos + git push | ∞ |
+| **Local** | Download + npm install && npm start | 5 min |
+| **Modify** | Edit files + git push | ∞ |
 
-**Todos funcionan EXACTAMENTE igual.** ✅
+**They all work EXACTLY the same.** ✅
 
 ---
 
-**OpenBot 3.0** - Creado para ser simple, potente y profesional ⚡
+**OpenBot 3.1** - Built to be simple, powerful and professional ⚡
 
-Hecho con ❤️ por **OpenGit**
+Made with ❤️ by **OpenGit**

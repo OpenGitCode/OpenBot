@@ -1,5 +1,5 @@
 /*!
- * OpenBot v3.0
+ * OpenBot v3.1
  * https://github.com/OpenGitCode/OpenBot
  * (c) 2026 OpenGit
  * Released under GPL-3.0 License
@@ -45,7 +45,7 @@ class OpenBot {
       prefix: process.env.BOT_PREFIX || '!',
       ownerID: process.env.OWNER_ID || '1234567890@c.us',
       botName: 'OpenBot',
-      version: '3.0.0',
+      version: '3.1.0',
       creator: 'OpenGit',
       startTime: Date.now()
     };
@@ -55,29 +55,29 @@ class OpenBot {
 
   setupEvents() {
     this.client.on('qr', (qr) => {
-      logger.info('📱 Escanea este código QR con WhatsApp:');
-      // Intento de renderizar QR en terminal, si falla se muestra el texto
+      logger.info('📱 Scan this QR code with WhatsApp:');
+      // Attempt to render QR in terminal, if it fails show the text
       import('qrcode-terminal').then(qrc => {
         qrc.generate(qr, { small: true });
       }).catch(() => {
-        logger.warn('⚠️ Si el QR se ve roto, copia el siguiente texto y genéralo en https://es.qr-code-generator.com/ (opción Texto):');
+        logger.warn('⚠️ If the QR looks broken, copy the following text and generate it at https://es.qr-code-generator.com/ (Text option):');
         console.log('\n' + qr + '\n');
       });
     });
 
     this.client.on('ready', () => {
-      logger.success('✅ ✅ OpenBot v3.0.0 está listo!');
-      logger.info(`🎯 Cuenta: ${this.client.info.pushname}`);
-      logger.success(`🔗 Panel web: http://localhost:${process.env.PORT || 3000}`);
-      logger.success(`📌 Versión: ${this.config.version}`);
-      logger.success(`🎮 7 Juegos disponibles`);
-      logger.success(`👤 Creador: ${this.config.creator}`);
+      logger.success('✅ ✅ OpenBot v3.1.0 is ready!');
+      logger.info(`🎯 Account: ${this.client.info.pushname}`);
+      logger.success(`🔗 Web panel: http://localhost:${process.env.PORT || 3000}`);
+      logger.success(`📌 Version: ${this.config.version}`);
+      logger.success(`🎮 7 Games available`);
+      logger.success(`👤 Creator: ${this.config.creator}`);
     });
 
     this.client.on('message', (message) => this.handleMessage(message));
     
     this.client.on('disconnected', (reason) => {
-      logger.error(`❌ Desconectado: ${reason}`);
+      logger.error(`❌ Disconnected: ${reason}`);
       process.exit(1);
     });
   }
@@ -96,13 +96,13 @@ class OpenBot {
       await this.handlePassiveFeatures(message);
 
     } catch (error) {
-      logger.error(`Error en handleMessage: ${error.message}`);
+      logger.error(`Error in handleMessage: ${error.message}`);
     }
   }
 
   async handleMessageAck(message, ack) {
     if (ack === 3) {
-      logger.debug(`✓ Mensaje leído: ${message.id._serialized}`);
+      logger.debug(`✓ Message read: ${message.id._serialized}`);
     }
   }
 
@@ -112,22 +112,22 @@ class OpenBot {
 
   async start() {
     try {
-      logger.info(`🚀 Iniciando OpenBot v${this.config.version}...`);
+      logger.info(`🚀 Starting OpenBot v${this.config.version}...`);
       await this.db.init();
-      logger.success('✅ Base de datos inicializada');
+      logger.success('✅ Database initialized');
       
       this.webPanel.start(process.env.PORT || 3000);
-      logger.success('✅ Panel web iniciado');
+      logger.success('✅ Web panel started');
       
       await this.client.initialize();
     } catch (error) {
-      logger.error(`❌ Error al iniciar: ${error.message}`);
+      logger.error(`❌ Error starting: ${error.message}`);
       process.exit(1);
     }
   }
 
   async shutdown() {
-    logger.warn('⏹️ Apagando OpenBot...');
+    logger.warn('⏹️ Shutting down OpenBot...');
     await this.client.destroy();
     process.exit(0);
   }

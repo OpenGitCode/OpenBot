@@ -1,5 +1,5 @@
 /*!
- * OpenBot v3.0 - Advanced Systems
+ * OpenBot v3.1 - Advanced Systems
  * Mining, Trading, Missions and more
  * GitHub: OpenGitCode/OpenBot
  * (c) 2026 OpenGit

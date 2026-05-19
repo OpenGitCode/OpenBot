@@ -1,5 +1,5 @@
 /*!
- * OpenBot v3.0
+ * OpenBot v3.1
  * https://github.com/OpenGitCode/OpenBot/
  * (c) 2026 OpenGit
  * Released under GPL-3.0 License

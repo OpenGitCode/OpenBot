@@ -1,5 +1,5 @@
 /*!
- * OpenBot v3.0
+ * OpenBot v3.1
  * GitHub: OpenGitCode/OpenBot
  * (c) 2026 OpenGit
  * GPL-3.0 License
@@ -84,7 +84,7 @@ class CommandHandler {
           amountStr = params[1];
         }
         const amount = parseInt(amountStr);
-        if (!targetId || isNaN(amount) || amount <= 0) return message.reply('❌ *Usage:* !transfer [@user] [amount] or reply to a message');
+        if (!targetId || isNaN(amount) || amount <= 0 || amount > Number.MAX_SAFE_INTEGER) return message.reply('❌ *Usage:* !transfer [@user] [amount] or reply to a message. Amount must be a valid positive integer.');
         const result = await this.economy.transfer(senderId, targetId, amount);
         message.reply(result.message);
       }
@@ -101,6 +101,7 @@ class CommandHandler {
       // ==================== GAMES ====================
       else if (command === 'coinflip' || command === 'cf') {
         const bet = parseInt(params[0]) || 100;
+        if (bet > Number.MAX_SAFE_INTEGER) return message.reply('❌ *Invalid bet amount*');
         const choice = params[1]?.toLowerCase() || 'heads';
         const result = await this.games.coinflip(senderId, bet, choice);
         if (!result.success) return message.reply(result.message);
@@ -109,6 +110,7 @@ class CommandHandler {
 
       else if (command === 'dice') {
         const bet = parseInt(params[0]) || 100;
+        if (bet > Number.MAX_SAFE_INTEGER) return message.reply('❌ *Invalid bet amount*');
         const result = await this.games.dice(senderId, bet);
         if (!result.success) return message.reply(result.message);
         message.reply(`🎲 ${result.won ? '✅' : '❌'} Rolled: *${result.roll}*\n${result.won ? 'You won!' : 'You lost'}`);
@@ -116,6 +118,7 @@ class CommandHandler {
 
       else if (command === 'roulette') {
         const bet = parseInt(params[0]) || 100;
+        if (bet > Number.MAX_SAFE_INTEGER) return message.reply('❌ *Invalid bet amount*');
         const number = parseInt(params[1]) || 0;
         const result = await this.games.roulette(senderId, bet, number);
         if (!result.success) return message.reply(result.message);
@@ -124,6 +127,7 @@ class CommandHandler {
 
       else if (command === 'slots') {
         const bet = parseInt(params[0]) || 100;
+        if (bet > Number.MAX_SAFE_INTEGER) return message.reply('❌ *Invalid bet amount*');
         const result = await this.games.slots(senderId, bet);
         if (!result.success) return message.reply(result.message);
         message.reply(`${result.reels}\n${result.won ? '🎉 *JACKPOT!*' : '❌ *Try again*'}`);
@@ -131,6 +135,7 @@ class CommandHandler {
 
       else if (command === 'blackjack' || command === 'bj') {
         const bet = parseInt(params[0]) || 100;
+        if (bet > Number.MAX_SAFE_INTEGER) return message.reply('❌ *Invalid bet amount*');
         const result = await this.games.blackjack(senderId, bet);
         if (!result.success) return message.reply(result.message);
         message.reply(`🃏 Cards: ${result.playerCards} (${result.playerValue})\nDealer: ${result.dealerCard}\n${result.won ? '✅ *YOU WON!*' : '❌ *YOU LOST*'}`);
@@ -138,6 +143,7 @@ class CommandHandler {
 
       else if (command === 'higherlow' || command === 'hl') {
         const bet = parseInt(params[0]) || 100;
+        if (bet > Number.MAX_SAFE_INTEGER) return message.reply('❌ *Invalid bet amount*');
         const guess = params[1]?.toLowerCase() || 'high';
         const result = await this.games.higherlow(senderId, bet, guess);
         if (!result.success) return message.reply(result.message);
